@@ -1,5 +1,7 @@
 # Memory Leak List (Valgrind)
 
+## Author Elvis Popović
+
 ==7174== 12 bytes in 1 blocks are definitely lost in loss record 1 of 531 
 
 ==7174==    at 0x4C2DB8F: malloc (in /usr/lib/valgrind/vgpreload_memcheck-amd64-linux.so)
