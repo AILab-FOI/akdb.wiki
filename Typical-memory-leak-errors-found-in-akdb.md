@@ -1,4 +1,4 @@
-Here is code example, written by me, that illustrates what causes memory leaks almost everywhere.  This code contains at least 3 common pointer manipulation errors resulting memory leaking.
+Here is code example, written by me, that illustrates what causes memory leaks almost everywhere.  This code contains at least 3 common pointer manipulation errors that cause these memory leaks.
 
 `
 
