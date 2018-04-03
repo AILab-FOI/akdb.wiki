@@ -135,6 +135,8 @@ int main()
 
     printf("4:11 - %s", *((*(ptrLevel3+4))+11));
 
+    printf("2:11 - %s", *((*(ptrLevel3+2))+11));
+
     /* deallocation */
 
     for(i=0; i<5; i++)
@@ -213,6 +215,8 @@ int main()
     printf("4:11 - %s",ptrLevel3[4][11]);
 
     printf("4:11 - %s", *((*(ptrLevel3+4))+11));
+
+    printf("2:11 - %s", ptrLevel3[2][11]);
 
     /* deallocation */
 
