@@ -1,4 +1,4 @@
-Here is code example, written by me, that illustrates what causes memory leaks almost everywhere.  
+Here is code example, written by me, that illustrates what causes memory leaks almost everywhere.  This code 
 
 `
 
@@ -6,7 +6,7 @@ Here is code example, written by me, that illustrates what causes memory leaks a
 
 #include <stdlib.h>
 
-char *I_hateValgrind(int p)
+char *F_test(int p)
 
 {
 
@@ -16,7 +16,7 @@ char *I_hateValgrind(int p)
 
     {
 
-        strncpy(ptr,"ABACABA",8);
+        strncpy(ptr,"THIS IS EXAMPLE",16);
 
         return ptr;
 
@@ -36,7 +36,7 @@ int main()
 
     {
 
-        if(I_hateValgrind(i) == NULL)
+        if(T_test(i) == NULL)
 
             printf("%d: I really don't understand\
 
@@ -54,7 +54,7 @@ int main()
 
     {
 
-        theySaySo = I_hateValgrind(i);
+        theySaySo = F_test(i);
 
         if(theySaySo != NULL)
 
