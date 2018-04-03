@@ -38,9 +38,7 @@ int main()
 
         if(T_test(i) == NULL)
 
-            printf("%d: I really don't understand\
-
-                    what pointers are.\n",i+1);
+            printf("%d: I really don't understand what pointers are.\n",i+1);
 
         else
 
