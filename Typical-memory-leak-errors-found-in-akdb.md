@@ -36,7 +36,7 @@ int main()
 
     {
 
-        if(T_test(i) == NULL)
+        if(F_test(i) == NULL)
 
             printf("%2d: I really don't understand what pointers are.\n",i+1);
 
