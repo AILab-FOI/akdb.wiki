@@ -10,7 +10,7 @@ char *F_test(int p)
 
 {
 
-    char *ptr = (char*)malloc(50*sizeof(char));
+    char *ptr = (char*)malloc(50*sizeof(char)); <=== memory is allocated here, and pointer obtained
 
     if(p>5)
 
