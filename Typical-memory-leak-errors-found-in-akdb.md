@@ -38,11 +38,11 @@ int main()
 
         if(T_test(i) == NULL)
 
-            printf("%d: I really don't understand what pointers are.\n",i+1);
+            printf("%2d: I really don't understand what pointers are.\n",i+1);
 
         else
 
-            printf("%d: Wish you were here.\n",i);
+            printf("%2d: Same here.\n",i);
 
     }
 
@@ -58,7 +58,7 @@ int main()
 
         {
 
-            printf("Message from hater: %s\n", theySaySo);
+            printf("Message test: %s\n", theySaySo);
 
             free(theySaySo);
 
@@ -66,7 +66,7 @@ int main()
 
         else
 
-            printf("Nothing from hater...\n");
+            printf("Nothing from test...\n");
 
     }
 
