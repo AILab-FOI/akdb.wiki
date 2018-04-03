@@ -76,3 +76,161 @@ int main()
 }
 
 ```
+The following example is checked by Valgrind and no errors have been detected.
+It is here for your convenience.
+Three dimensional array (two dimensional array of strings):
+
+`
+
+#include <stdio.h>
+
+#include <stdlib.h>
+
+#include <string.h>
+
+int main()
+{
+
+    char ***ptrLevel3;
+
+    int i,j;
+
+    ptrLevel3 = (char ***)malloc(5*sizeof(char**));
+
+    /* allocation */
+
+    for(i=0; i<5; i++)
+
+    {
+
+        *(ptrLevel3+i) = (char**)malloc(12*sizeof(char*));
+
+        for(j=0; j<12; j++)
+
+            *((*(ptrLevel3+i))+j) = (char*)malloc(60*sizeof(char));
+
+    }
+
+    /* using like as ordinary array */
+
+    for(i=0; i<5; i++)
+
+        for(j=0; j<12; j++)
+
+            sprintf( ptrLevel3[i][j],"I am string %d:%d.\n",i,j);
+
+    /* using in pointer way */
+
+    sprintf( *((*(ptrLevel3+2)+11)), "I am new string 2:11\n");
+
+    /* read some of them */
+
+    printf("2: 3 - %s",*((*(ptrLevel3+2))+3));
+
+    printf("3:11 - %s",*((*(ptrLevel3+3))+11));
+
+    printf("4: 0 - %s",ptrLevel3[4][0]);
+
+    printf("4:11 - %s",ptrLevel3[4][11]);
+
+    printf("4:11 - %s", *((*(ptrLevel3+4))+11));
+
+    /* deallocation */
+
+    for(i=0; i<5; i++)
+
+    {
+
+        for(j=0; j<12; j++)
+
+            free(*((*(ptrLevel3+i))+j));
+
+        free(*(ptrLevel3+i));
+
+    }
+
+    free(ptrLevel3);
+
+    return 0;
+}
+
+`
+
+And here is identical program using array notation:
+
+`
+
+#include <stdio.h>
+
+#include <stdlib.h>
+
+#include <string.h>
+
+int main()
+
+{
+
+    char ***ptrLevel3;
+
+    int i,j;
+
+    ptrLevel3 = (char ***)malloc(5*sizeof(char**));
+
+    /* allocation */
+
+    for(i=0; i<5; i++)
+
+    {
+
+        ptrLevel3[i] = (char**)malloc(12*sizeof(char*));
+
+        for(j=0; j<12; j++)
+
+            ptrLevel3[i][j] = (char*)malloc(60*sizeof(char));
+    }
+
+    /* using like as ordinary array */
+
+    for(i=0; i<5; i++)
+
+        for(j=0; j<12; j++)
+
+            sprintf( ptrLevel3[i][j],"I am string %d:%d.\n",i,j);
+
+    /* using in pointer way */
+
+    sprintf( *((*(ptrLevel3+2)+11)), "I am new string 2:11\n");
+
+    /* read some of them */
+
+    printf("2: 3 - %s",*((*(ptrLevel3+2))+3));
+
+    printf("3:11 - %s",*((*(ptrLevel3+3))+11));
+
+    printf("4: 0 - %s",ptrLevel3[4][0]);
+
+    printf("4:11 - %s",ptrLevel3[4][11]);
+
+    printf("4:11 - %s", *((*(ptrLevel3+4))+11));
+
+    /* deallocation */
+
+    for(i=0; i<5; i++)
+
+    {
+
+        for(j=0; j<12; j++)
+
+            free(ptrLevel3[i][j]);
+
+        free(ptrLevel3[i]);
+
+    }
+
+    free(ptrLevel3);
+
+    return 0;
+
+}
+
+`
