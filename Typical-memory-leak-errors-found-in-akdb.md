@@ -22,7 +22,7 @@ char *F_test(int p)
 
     }
 
-    else return NULL; <== returns NULL but memory still remains allocated
+    else return NULL; <== returns NULL but memory remains allocated
 
 }
 
