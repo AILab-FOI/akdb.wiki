@@ -52,7 +52,7 @@ int main()
 
     {
 
-        theySaySo = F_test(i);
+        theySaySo = F_test(i); <=== O.K. Function call returns pointer.
 
         if(theySaySo != NULL)
 
