@@ -22,7 +22,7 @@ char *F_test(int p)
 
     }
 
-    else return NULL;
+    else return NULL; <== returns NULL but memory still remains allocated
 
 }
 
@@ -36,7 +36,7 @@ int main()
 
     {
 
-        if(F_test(i) == NULL)
+        if(F_test(i) == NULL) <=== checks NULL but never gets pointer to deallocate memory
 
             printf("%2d: I really don't understand what pointers are.\n",i+1);
 
@@ -60,13 +60,13 @@ int main()
 
             printf("Message from test: %s\n", theySaySo);
 
-            free(theySaySo);
+            free(theySaySo); <=== O.K. the memory allocated in function is deallocated
 
         }
 
         else
 
-            printf("Nothing from test...\n");
+            printf("Nothing from test...\n"); <=== but here is still allocated
 
     }
 
