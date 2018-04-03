@@ -189,17 +189,18 @@ int main()
             ptrLevel3[i][j] = (char*)malloc(60*sizeof(char));
     }
 
-    /* using like as ordinary array */
+    /* using in pointer way */
 
     for(i=0; i<5; i++)
 
         for(j=0; j<12; j++)
 
-            sprintf( ptrLevel3[i][j],"I am string %d:%d.\n",i,j);
+            sprintf( *((*(ptrLevel3+i)+j)),"I am string %d:%d.\n",i,j);
 
-    /* using in pointer way */
 
-    sprintf( *((*(ptrLevel3+2)+11)), "I am new string 2:11\n");
+    /* using like as ordinary array */
+
+    sprintf( ptrLevel3[2][11], "I am new string 2:11\n");
 
     /* read some of them */
 
