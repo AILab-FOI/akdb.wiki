@@ -95,9 +95,9 @@ int main()
 
     int i,j;
 
-    ptrLevel3 = (char ***)malloc(5*sizeof(char**));
-
     /* allocation */
+
+    ptrLevel3 = (char ***)malloc(5*sizeof(char**));
 
     for(i=0; i<5; i++)
 
@@ -174,9 +174,9 @@ int main()
 
     int i,j;
 
-    ptrLevel3 = (char ***)malloc(5*sizeof(char**));
-
     /* allocation */
+
+    ptrLevel3 = (char ***)malloc(5*sizeof(char**));
 
     for(i=0; i<5; i++)
 
