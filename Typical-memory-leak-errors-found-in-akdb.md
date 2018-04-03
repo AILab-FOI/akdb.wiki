@@ -58,7 +58,7 @@ int main()
 
         {
 
-            printf("Message test: %s\n", theySaySo);
+            printf("Message from test: %s\n", theySaySo);
 
             free(theySaySo);
 
