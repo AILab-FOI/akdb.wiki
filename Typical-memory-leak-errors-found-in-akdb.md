@@ -1,6 +1,6 @@
 Here is code example, written by me, that illustrates what causes memory leaks almost everywhere.  This code contains at least 3 common pointer manipulation mistakes that cause these memory leakings during application execution.
 
-`
+```
 
 #include <stdio.h>
 
@@ -74,4 +74,4 @@ int main()
 
 }
 
-`
+```
