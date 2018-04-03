@@ -16,9 +16,10 @@ char *F_test(int p)
 
     {
 
-        strncpy(ptr,"THIS IS EXAMPLE",16);
+        strncpy(ptr,"THIS IS EXAMPLE",16); 
 
-        return ptr;
+        /*it is resposibility of caller to deallocate memory */
+        return ptr; <=== O.K. function returns pointer to caller 
 
     }
 
