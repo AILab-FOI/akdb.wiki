@@ -76,6 +76,73 @@ int main()
 }
 
 ```
+Here is concrete example from AKDB code (test.c):
+
+```
+
+temp = (AK_header*) AK_create_header("id_prof", TYPE_INT, FREE_INT, FREE_CHAR, FREE_CHAR);
+
+memcpy(t_header2, temp, sizeof ( AK_header));
+
+temp = (AK_header*) AK_create_header("firstname", TYPE_VARCHAR, FREE_INT, FREE_CHAR, FREE_CHAR);
+
+memcpy(t_header2 + 1, temp, sizeof ( AK_header));
+
+temp = (AK_header*) AK_create_header("lastname", TYPE_VARCHAR, FREE_INT, FREE_CHAR, FREE_CHAR);
+
+memcpy(t_header2 + 2, temp, sizeof ( AK_header));
+
+temp = (AK_header*) AK_create_header("tel", TYPE_INT, FREE_INT, FREE_CHAR, FREE_CHAR);
+
+memcpy(t_header2 + 3, temp, sizeof ( AK_header));
+
+temp = (AK_header*) AK_create_header("email", TYPE_VARCHAR, FREE_INT, FREE_CHAR, FREE_CHAR);
+
+memcpy(t_header2 + 4, temp, sizeof ( AK_header));
+
+temp = (AK_header*) AK_create_header("web_page", TYPE_VARCHAR, FREE_INT, FREE_CHAR, FREE_CHAR);
+
+memcpy(t_header2 + 5, temp, sizeof ( AK_header));
+
+memset(t_header2 + 6, 0, MAX_ATTRIBUTES - 6);
+
+```
+
+But function AK_create_header allocates memory that is never deallocated:
+
+```
+
+AK_header* AK_create_header(char* attribute_name, int type, int integrity, 
+char *constr_name, char *contr_code)
+
+{
+
+  AK_PRO;
+  
+  AK_header *catalog_header = (AK_header *)AK_malloc(sizeof (AK_header)); <--- allocation
+
+  memset(catalog_header, 0, sizeof (AK_header));
+
+  //AK_archive_log("AK_create_header", name, type, integrity, constr_name, contr_code); //ARCHIVE_LOG
+
+  Ak_dbg_messg(HIGH, DB_MAN, "AK_create_header: Header: %s, %d\n", attribute_name, strlen(attribute_name));    
+
+  catalog_header->type = type;
+
+  int name_length = strlen(attribute_name);
+
+  memcpy(catalog_header->att_name, attribute_name, name_length);
+
+  ...
+
+  AK_EPI;
+
+  return catalog_header; <--- pointer returned
+
+}
+
+```
+
 The following example is checked by Valgrind and no errors have been detected.
 It is here for your convenience.
 Three dimensional array (two dimensional array of strings):
