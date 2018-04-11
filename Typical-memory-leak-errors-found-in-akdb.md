@@ -227,7 +227,7 @@ int main()
 
 And here is identical program using array notation:
 
-`
+```
 
 #include <stdio.h>
 
@@ -305,4 +305,4 @@ int main()
 
 }
 
-`
+```
