@@ -2,377 +2,174 @@
 
 ## Author Elvis Popović
 
-==7174== 12 bytes in 1 blocks are definitely lost in loss record 1 of 531 
+## Using Valgrind
+valgrind --leak-check=full --track-origins=yes ./akdb test 0
 
-==7174==    at 0x4C2DB8F: malloc (in /usr/lib/valgrind/vgpreload_memcheck-amd64-linux.so)
+## Verbose option
+valgrind -v --leak-check=full --track-origins=yes ./akdb test 0
 
-==7174==    by 0x402F36: AK_malloc (mempro.c:465)
+## Current list of memory leaks
 
-==7174==    by 0x444D6F: AK_query_mem_AK_malloc (memoman.c:234)
+Probable current function: main
 
-==7174==    by 0x444EFF: AK_memoman_init (memoman.c:287)
+akdb: auxi/mempro.c:134: AK_debmod_signal_callback: Assertion `mprotect_sigsegv' failed.
 
-==7174==    by 0x459E29: main (main.c:197)
+==8025== 
 
-***
+==8025== Process terminating with default action of signal 6 (SIGABRT)
 
-==7174== 
-==7174== 200 bytes in 1 blocks are definitely lost in loss record 11 of 531
+==8025==    at 0x508C428: raise (raise.c:54)
 
-==7174==    at 0x4C2DB8F: malloc (in /usr/lib/valgrind/vgpreload_memcheck-amd64-linux.so)
+==8025==    by 0x508E029: abort (abort.c:89)
 
-==7174==    by 0x402F36: AK_malloc (mempro.c:465)
+==8025==    by 0x5084BD6: __assert_fail_base (assert.c:92)
 
-==7174==    by 0x414420: AK_add_to_redolog (redo_log.c:51)
+==8025==    by 0x5084C81: __assert_fail (assert.c:101)
 
-==7174==    by 0x44745C: Ak_insert_row (fileio.c:159)
+==8025==    by 0x4023F6: AK_debmod_signal_callback (mempro.c:134)
 
-==7174==    by 0x4469E4: AK_initialize_new_segment (files.c:60)
+==8025==    by 0x4E4B38F: ??? (in /lib/x86_64-linux-gnu/libpthread-2.23.so)
 
-==7174==    by 0x4059CA: AK_create_test_tables (test.c:306)
+==8025== 
+==8025== 2,208 (736 direct, 1,472 indirect) bytes in 1 blocks are definitely lost in loss record 81 of 254
 
-==7174==    by 0x459EF8: main (main.c:240)
+==8025==    at 0x4C2DB8F: malloc (in /usr/lib/valgrind/vgpreload_memcheck-amd64-linux.so)
+==8025==    by 0x402F36: AK_malloc (mempro.c:465)
 
-***
+==8025==    by 0x44716F: Ak_Insert_New_Element_For_Update (fileio.c:39)
 
-==7174== 
+==8025==    by 0x447E4F: Ak_update_row_from_block (fileio.c:285)
 
-==7174== 
-==7174== 200 bytes in 1 blocks are definitely lost in loss record 76 of 531
+==8025==    by 0x4488CB: Ak_delete_update_segment (fileio.c:451)
 
-==7174==    at 0x4C2DB8F: malloc (in /usr/lib/valgrind/vgpreload_memcheck-amd64-linux.so)
+==8025==    by 0x448B9E: Ak_update_row (fileio.c:535)
 
-==7174==    by 0x402F36: AK_malloc (mempro.c:465)
+==8025==    by 0x41D981: AK_get_id (id.c:47)
 
-==7174==    by 0x414A3C: AK_check_attributes (redo_log.c:151)
+==8025==    by 0x4209B9: Ak_set_constraint_unique (unique.c:148)
 
-==7174==    by 0x414644: AK_add_to_redolog (redo_log.c:81)
+==8025==    by 0x45AC45: set_catalog_constraints (main.c:406)
 
-==7174==    by 0x44745C: Ak_insert_row (fileio.c:159)
+==8025==    by 0x45A2E7: main (main.c:242)
 
-==7174==    by 0x4086FA: AK_create_test_tables (test.c:762)
+==8025== 
 
-==7174==    by 0x459EF8: main (main.c:240)
+==8025== 3,680 (736 direct, 2,944 indirect) bytes in 1 blocks are definitely lost in loss record 90 of 254
 
-***
+==8025==    at 0x4C2DB8F: malloc (in /usr/lib/valgrind/vgpreload_memcheck-amd64-linux.so)
 
-==7174== 
+==8025==    by 0x402F36: AK_malloc (mempro.c:465)
 
-==7174== 400 bytes in 2 blocks are definitely lost in loss record 113 of 531
+==8025==    by 0x44716F: Ak_Insert_New_Element_For_Update (fileio.c:39)
 
-==7174==    at 0x4C2DB8F: malloc (in /usr/lib/valgrind/vgpreload_memcheck-amd64-linux.so)
+==8025==    by 0x4472ED: Ak_Insert_New_Element (fileio.c:75)
 
-==7174==    by 0x402F36: AK_malloc (mempro.c:465)
+==8025==    by 0x407857: AK_create_test_tables (test.c:607)
 
-==7174==    by 0x45698D: AK_tuple_to_string (table.c:402)
+==8025==    by 0x45A2DD: main (main.c:240)
 
-==7174==    by 0x421548: AK_read_constraint_unique (unique.c:361)
+==8025== 
 
-==7174==    by 0x42012A: Ak_set_constraint_unique (unique.c:54)
+==8025== 3,680 (736 direct, 2,944 indirect) bytes in 1 blocks are definitely lost in loss record 96 of 254
 
-==7174==    by 0x45A6F8: set_catalog_constraints (main.c:397)
+==8025==    at 0x4C2DB8F: malloc (in /usr/lib/valgrind/vgpreload_memcheck-amd64-linux.so)
 
-==7174==    by 0x459F02: main (main.c:242)
+==8025==    by 0x402F36: AK_malloc (mempro.c:465)
 
-***
+==8025==    by 0x446CB3: AK_initialize_new_segment (files.c:52)
 
-==7174== 
+==8025==    by 0x40A1F4: AK_create_test_tables (test.c:1128)
 
+==8025==    by 0x45A2DD: main (main.c:240)
 
-==7174== 736 bytes in 1 blocks are definitely lost in loss record 181 of 531
+==8025== 
 
-==7174==    at 0x4C2FB55: calloc (in /usr/lib/valgrind/vgpreload_memcheck-amd64-linux.so)
+==8025== 22,656 bytes in 2 blocks are definitely lost in loss record 198 of 254
 
-==7174==    by 0x402F1C: AK_calloc (mempro.c:452)
+==8025==    at 0x4C2FB55: calloc (in /usr/lib/valgrind/vgpreload_memcheck-amd64-linux.so)
 
-==7174==    by 0x4562C4: AK_get_row (table.c:297)
+==8025==    by 0x402F1C: AK_calloc (mempro.c:452)
 
-==7174==    by 0x419EE4: AK_reference_check_restricion (reference.c:177)
+==8025==    by 0x456172: AK_get_header (table.c:188)
 
-==7174==    by 0x448776: Ak_update_row (fileio.c:517)
+==8025==    by 0x4562BF: AK_get_attr_index (table.c:231)
 
-==7174==    by 0x41D68B: AK_get_id (id.c:47)
+==8025==    by 0x421574: AK_read_constraint_unique (unique.c:335)
 
-==7174==    by 0x4468C3: AK_initialize_new_segment (files.c:38)
+==8025==    by 0x420420: Ak_set_constraint_unique (unique.c:54)
 
-==7174==    by 0x4059CA: AK_create_test_tables (test.c:306)
+==8025==    by 0x45AC45: set_catalog_constraints (main.c:406)
 
-==7174==    by 0x459EF8: main (main.c:240)
+==8025==    by 0x45A2E7: main (main.c:242)
 
-***
+==8025== 
+==8025== 29,440 (5,888 direct, 23,552 indirect) bytes in 8 blocks are definitely lost in loss record 208 of 254
 
+==8025==    at 0x4C2FB55: calloc (in /usr/lib/valgrind/vgpreload_memcheck-amd64-linux.so)
 
-==7174== 1,600 bytes in 1 blocks are definitely lost in loss record 276 of 531
+==8025==    by 0x402F1C: AK_calloc (mempro.c:452)
 
-==7174==    at 0x4C2DB8F: malloc (in /usr/lib/valgrind/vgpreload_memcheck-amd64-linux.so)
+==8025==    by 0x45668B: AK_get_row (table.c:297)
 
-==7174==    by 0x402F36: AK_malloc (mempro.c:465)
+==8025==    by 0x41951C: Ak_check_constraint_name (constraint_names.c:56)
 
-==7174==    by 0x445578: AK_get_segment_addresses_internal (memoman.c:526)
+==8025==    by 0x41D0D7: AK_set_constraint_not_null (nnull.c:73)
 
-==7174==    by 0x4454AF: AK_get_segment_addresses (memoman.c:501)
+==8025==    by 0x45A897: set_catalog_constraints (main.c:384)
 
-==7174==    by 0x445B8C: AK_get_table_addresses (memoman.c:618)
+==8025==    by 0x45A2E7: main (main.c:242)
 
-==7174==    by 0x44843C: Ak_delete_update_segment (fileio.c:428)
+==8025== 
 
-==7174==    by 0x4487E6: Ak_update_row (fileio.c:530)
+==8025== 52,992 (26,496 direct, 26,496 indirect) bytes in 36 blocks are definitely lost in loss record 245 of 254
 
-==7174==    by 0x41D68B: AK_get_id (id.c:47)
+==8025==    at 0x4C2DB8F: malloc (in /usr/lib/valgrind/vgpreload_memcheck-amd64-linux.so)
 
-==7174==    by 0x4468C3: AK_initialize_new_segment (files.c:38)
+==8025==    by 0x402F36: AK_malloc (mempro.c:465)
 
-==7174==    by 0x4059CA: AK_create_test_tables (test.c:306)
+==8025==    by 0x456A5C: AK_get_tuple (table.c:357)
 
-==7174==    by 0x459EF8: main (main.c:240)
+==8025==    by 0x457434: AK_print_table (table.c:561)
 
-***
+==8025==    by 0x408E6B: AK_create_test_tables (test.c:848)
 
+==8025==    by 0x45A2DD: main (main.c:240)
 
-==7174== 2,208 (736 direct, 1,472 indirect) bytes in 1 blocks are definitely lost in loss record 361 of 531
+==8025== 
+==8025== 191,360 (95,680 direct, 95,680 indirect) bytes in 130 blocks are definitely lost in loss record 249 of 254
 
-==7174==    at 0x4C2DB8F: malloc (in /usr/lib/valgrind/vgpreload_memcheck-amd64-linux.so)
+==8025==    at 0x4C2DB8F: malloc (in /usr/lib/valgrind/vgpreload_memcheck-amd64-linux.so)
 
-==7174==    by 0x402F36: AK_malloc (mempro.c:465)
+==8025==    by 0x402F36: AK_malloc (mempro.c:465)
 
-==7174==    by 0x446E00: Ak_Insert_New_Element_For_Update (fileio.c:39)
+==8025==    by 0x456A5C: AK_get_tuple (table.c:357)
 
-==7174==    by 0x447AA6: Ak_update_row_from_block (fileio.c:280)
+==8025==    by 0x457434: AK_print_table (table.c:561)
 
-==7174==    by 0x448522: Ak_delete_update_segment (fileio.c:447)
+==8025==    by 0x407875: AK_create_test_tables (test.c:610)
 
-==7174==    by 0x4487E6: Ak_update_row (fileio.c:530)
+==8025==    by 0x45A2DD: main (main.c:240)
 
-==7174==    by 0x41D68B: AK_get_id (id.c:47)
+==8025== 
 
-==7174==    by 0x4468C3: AK_initialize_new_segment (files.c:38)
+==8025== LEAK SUMMARY:
 
-==7174==    by 0x4059CA: AK_create_test_tables (test.c:306)
+==8025==    definitely lost: 920,328 bytes in 850 blocks
 
-==7174==    by 0x459EF8: main (main.c:240)
+==8025==    indirectly lost: 774,272 bytes in 1,052 blocks
 
-***
+==8025==      possibly lost: 0 bytes in 0 blocks
 
-==7174== 
-==7174== 2,208 (736 direct, 1,472 indirect) bytes in 1 blocks are definitely lost in loss record 362 of 531
+==8025==    still reachable: 18,297,874 bytes in 557 blocks
 
-==7174==    at 0x4C2DB8F: malloc (in /usr/lib/valgrind/vgpreload_memcheck-amd64-linux.so)
+==8025==         suppressed: 0 bytes in 0 blocks
 
-==7174==    by 0x402F36: AK_malloc (mempro.c:465)
+==8025== Reachable blocks (those to which a pointer was found) are not shown.
 
-==7174==    by 0x4059FC: AK_create_test_tables (test.c:311)
+==8025== To see them, rerun with: --leak-check=full --show-leak-kinds=all
 
-==7174==    by 0x459EF8: main (main.c:240)
+==8025== 
 
-***
+==8025== For counts of detected and suppressed errors, rerun with: -v
 
-==7174== 
-
-==7174== 2,742 (32 direct, 2,710 indirect) bytes in 1 blocks are definitely lost in loss record 369 of 531
-
-==7174==    at 0x4C2FB55: calloc (in /usr/lib/valgrind/vgpreload_memcheck-amd64-linux.so)
-
-==7174==    by 0x402F1C: AK_calloc (mempro.c:452)
-
-==7174==    by 0x40AFBB: dictionary_new (dictionary.c:132)
-
-==7174==    by 0x420410: Ak_set_constraint_unique (unique.c:92)
-
-==7174==    by 0x45A6F8: set_catalog_constraints (main.c:397)
-
-==7174==    by 0x459F02: main (main.c:242)
-
-***
-
-==7174== 
-==7174== 2,832 bytes in 1 blocks are definitely lost in loss record 370 of 531
-
-==7174==    at 0x4C2DB8F: malloc (in /usr/lib/valgrind/vgpreload_memcheck-amd64-linux.so)
-
-==7174==    by 0x402F36: AK_malloc (mempro.c:465)
-
-==7174==    by 0x43E813: AK_create_header (dbman.c:1565)
-
-==7174==    by 0x405838: AK_create_test_tables (test.c:292)
-
-==7174==    by 0x459EF8: main (main.c:240)
-
-***
-
-==7174== 
-
-==7174== 3,200 bytes in 2 blocks are definitely lost in loss record 408 of 531
-
-==7174==    at 0x4C2DB8F: malloc (in /usr/lib/valgrind/vgpreload_memcheck-amd64-linux.so)
-
-==7174==    by 0x402F36: AK_malloc (mempro.c:465)
-
-==7174==    by 0x445578: AK_get_segment_addresses_internal (memoman.c:526)
-
-==7174==    by 0x4454AF: AK_get_segment_addresses (memoman.c:501)
-
-==7174==    by 0x445B8C: AK_get_table_addresses (memoman.c:618)
-
-==7174==    by 0x455D5C: AK_get_header (table.c:180)
-
-==7174==    by 0x455EF8: AK_get_attr_index (table.c:231)
-
-==7174==    by 0x42123A: AK_read_constraint_unique (unique.c:327)
-
-==7174==    by 0x42012A: Ak_set_constraint_unique (unique.c:54)
-
-==7174==    by 0x45A6F8: set_catalog_constraints (main.c:397)
-
-==7174==    by 0x459F02: main (main.c:242)
-
-***
-
-
-==7174== 3,680 (736 direct, 2,944 indirect) bytes in 1 blocks are definitely lost in loss record 412 of 531
-
-==7174==    at 0x4C2DB8F: malloc (in /usr/lib/valgrind/vgpreload_memcheck-amd64-linux.so)
-
-==7174==    by 0x402F36: AK_malloc (mempro.c:465)
-
-==7174==    by 0x446944: AK_initialize_new_segment (files.c:52)
-
-==7174==    by 0x4059CA: AK_create_test_tables (test.c:306)
-
-==7174==    by 0x459EF8: main (main.c:240)
-
-***
-
-==7174== 
-
-==7174== 4,416 (736 direct, 3,680 indirect) bytes in 1 blocks are definitely lost in loss record 426 of 531
-
-==7174==    at 0x4C2DB8F: malloc (in /usr/lib/valgrind/vgpreload_memcheck-amd64-linux.so)
-
-==7174==    by 0x402F36: AK_malloc (mempro.c:465)
-
-==7174==    by 0x446E00: Ak_Insert_New_Element_For_Update (fileio.c:39)
-
-==7174==    by 0x446F7E: Ak_Insert_New_Element (fileio.c:75)
-
-==7174==    by 0x408465: AK_create_test_tables (test.c:725)
-
-==7174==    by 0x459EF8: main (main.c:240)
-
-***
-
-
-==7174== 7,360 (1,472 direct, 5,888 indirect) bytes in 2 blocks are definitely lost in loss record 446 of 531
-
-==7174==    at 0x4C2FB55: calloc (in /usr/lib/valgrind/vgpreload_memcheck-amd64-linux.so)
-
-==7174==    by 0x402F1C: AK_calloc (mempro.c:452)
-
-==7174==    by 0x4562C4: AK_get_row (table.c:297)
-
-==7174==    by 0x41CF9F: AK_read_constraint_not_null (nnull.c:118)
-
-==7174==    by 0x41CCDA: AK_set_constraint_not_null (nnull.c:40)
-
-==7174==    by 0x45A3FC: set_catalog_constraints (main.c:375)
-
-==7174==    by 0x459F02: main (main.c:242)
-
-***
-
-==7174== 
-==7174== 7,360 (1,472 direct, 5,888 indirect) bytes in 2 blocks are definitely lost in loss record 447 of 531
-
-==7174==    at 0x4C2FB55: calloc (in /usr/lib/valgrind/vgpreload_memcheck-amd64-linux.so)
-
-==7174==    by 0x402F1C: AK_calloc (mempro.c:452)
-
-==7174==    by 0x4562C4: AK_get_row (table.c:297)
-
-==7174==    by 0x4214EE: AK_read_constraint_unique (unique.c:354)
-
-==7174==    by 0x42012A: Ak_set_constraint_unique (unique.c:54)
-
-==7174==    by 0x45A6F8: set_catalog_constraints (main.c:397)
-
-==7174==    by 0x459F02: main (main.c:242)
-
-***
-
-
-==7174== 8,496 bytes in 1 blocks are definitely lost in loss record 450 of 531
-
-==7174==    at 0x4C2FB55: calloc (in /usr/lib/valgrind/vgpreload_memcheck-amd64-linux.so)
-
-==7174==    by 0x402F1C: AK_calloc (mempro.c:452)
-
-==7174==    by 0x455DB7: AK_get_header (table.c:188)
-
-==7174==    by 0x456F28: AK_print_table (table.c:540)
-
-==7174==    by 0x409E4D: AK_create_test_tables (test.c:1058)
-
-==7174==    by 0x459EF8: main (main.c:240)
-
-***
-
-
-==7174== 36,800 (18,400 direct, 18,400 indirect) bytes in 25 blocks are definitely lost in loss record 488 of 531
-
-==7174==    at 0x4C2DB8F: malloc (in /usr/lib/valgrind/vgpreload_memcheck-amd64-linux.so)
-
-==7174==    by 0x402F36: AK_malloc (mempro.c:465)
-
-==7174==    by 0x456686: AK_get_tuple (table.c:356)
-
-==7174==    by 0x456E30: AK_table_exist (table.c:515)
-
-==7174==    by 0x456EE5: AK_print_table (table.c:536)
-
-==7174==    by 0x40942A: AK_create_test_tables (test.c:899)
-
-==7174==    by 0x459EF8: main (main.c:240)
-
-***
-
-
-==7174== 39,340 bytes in 1 blocks are definitely lost in loss record 504 of 531
-
-==7174==    at 0x4C2DB8F: malloc (in /usr/lib/valgrind/vgpreload_memcheck-amd64-linux.so)
-
-==7174==    by 0x402F36: AK_malloc (mempro.c:465)
-
-==7174==    by 0x43BF90: AK_init_block (dbman.c:615)
-
-==7174==    by 0x43E428: AK_new_extent (dbman.c:1462)
-
-==7174==    by 0x43E79B: AK_new_segment (dbman.c:1537)
-
-==7174==    by 0x4468ED: AK_initialize_new_segment (files.c:43)
-
-==7174==    by 0x4059CA: AK_create_test_tables (test.c:306)
-
-==7174==    by 0x459EF8: main (main.c:240)
-
-***
-
-
-==7174== LEAK SUMMARY:
-
-==7174==    definitely lost: 1,341,188 bytes in 1,185 blocks
-
-==7174==    indirectly lost: 770,358 bytes in 1,054 blocks
-
-==7174==      possibly lost: 0 bytes in 0 blocks
-
-==7174==    still reachable: 18,254,554 bytes in 557 blocks
-
-==7174==         suppressed: 0 bytes in 0 blocks
-
-==7174== Reachable blocks (those to which a pointer was found) are not shown.
-
-==7174== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-
-==7174== 
-==7174== For counts of detected and suppressed errors, rerun with: -v
-
-==7174== ERROR SUMMARY: 790023 errors from 463 contexts (suppressed: 0 from 0)
+==8025== ERROR SUMMARY: 1995700 errors from 185 contexts (suppressed: 0 from 0)
